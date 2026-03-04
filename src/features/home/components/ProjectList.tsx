@@ -1,5 +1,7 @@
 import { Code2, ExternalLink } from "lucide-react";
 import { useProjectsQuery } from "../hooks/useHomeQueries";
+import { FormattedDescription } from "@/shared/utils";
+
 
 export default function ProjectList() {
     const { data: projects = [], isLoading } = useProjectsQuery();
@@ -44,9 +46,7 @@ export default function ProjectList() {
                                 <ExternalLink size={20} />
                             </a>
                         </div>
-                        <p className="text-slate-400 mb-0 text-md leading-relaxed line-clamp-3 font-medium">
-                            {project.description}
-                        </p>
+                        <FormattedDescription text={project.description} className="text-slate-400 mb-0 text-sm leading-relaxed" />
                     </div>
                 ))}
                 {projects.length === 0 && (

@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useProjectsQuery } from '../../home/hooks/useHomeQueries';
 import { useUpsertProjectMutation, useDeleteProjectMutation } from '../hooks/useAdminMutations';
 import { useForm } from '@tanstack/react-form';
+import { FormattedDescription } from '@/shared/utils';
 
 export default function ProjectManager() {
     const { data: projects = [], isLoading } = useProjectsQuery();
@@ -169,7 +170,7 @@ export default function ProjectManager() {
                     <div key={project.id} className={`glass-card rounded-3xl p-6 sm:p-8 flex items-center justify-between gap-8 transition-all hover:border-teal-500/30 ${editingProjectId === project.id ? 'ring-2 ring-teal-500 shadow-2xl shadow-teal-500/10' : ''}`}>
                         <div className="overflow-hidden">
                             <h3 className="font-bold text-xl text-white truncate display-title">{project.title}</h3>
-                            <p className="text-sm text-slate-400 mt-2 line-clamp-2 leading-relaxed">{project.description}</p>
+                            <FormattedDescription text={project.description} className="text-sm text-slate-400 mt-2 line-clamp-2 leading-relaxed" />
                             <div className="flex flex-wrap gap-2 mt-5">
                                 {project.tech.map((t: string) => (
                                     <span key={t} className="px-2 py-0.5 bg-white/5 border border-white/5 text-slate-400 text-[10px] font-black rounded uppercase tracking-widest">{t}</span>
