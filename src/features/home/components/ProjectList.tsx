@@ -1,10 +1,13 @@
-import { Code2, ExternalLink } from "lucide-react";
+import { Code2, ExternalLink, Image as ImageIcon } from "lucide-react";
 import { useProjectsQuery } from "../hooks/useHomeQueries";
 import { FormattedDescription } from "@/shared/utils";
+import { useState } from "react";
+import ProjectPreviewModal from "./ProjectPreviewModal";
 
 
 export default function ProjectList() {
     const { data: projects = [], isLoading } = useProjectsQuery();
+    const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
     if (isLoading) {
         return (
@@ -23,7 +26,7 @@ export default function ProjectList() {
                     <div className="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center border border-indigo-500/20">
                         <Code2 className="text-indigo-400" size={20} />
                     </div>
-                    <h2 className="text-3xl font-black display-title">Selected Works</h2>
+                    <h2 className="text-3xl font-black display-title">My Projects</h2>
                 </div>
                 <div className="h-px flex-1 bg-linear-to-r from-indigo-500/20 to-transparent ml-8 hidden md:block"></div>
             </div>
@@ -42,9 +45,20 @@ export default function ProjectList() {
                                     ))}
                                 </div>
                             </div>
-                            <a href={project.link} target="_blank" rel="noopener noreferrer" className="p-3 bg-white/5 rounded-2xl text-slate-500 hover:text-white hover:bg-teal-500 hover:shadow-lg hover:shadow-teal-500/20 transition-all active:scale-90">
-                                <ExternalLink size={20} />
-                            </a>
+                            <div className="flex gap-2">
+                                {project.imageUrl && (
+                                    <button
+                                        onClick={() => setPreviewUrl(project.imageUrl)}
+                                        className="p-3 bg-white/5 rounded-2xl text-slate-500 hover:text-white hover:bg-teal-500 hover:shadow-lg hover:shadow-teal-500/20 transition-all active:scale-90"
+                                        title="Preview"
+                                    >
+                                        <ImageIcon size={20} />
+                                    </button>
+                                )}
+                                <a href={project.link} target="_blank" rel="noopener noreferrer" className="p-3 bg-white/5 rounded-2xl text-slate-500 hover:text-white hover:bg-teal-500 hover:shadow-lg hover:shadow-teal-500/20 transition-all active:scale-90">
+                                    <ExternalLink size={20} />
+                                </a>
+                            </div>
                         </div>
                         <FormattedDescription text={project.description} className="text-slate-400 mb-0 text-sm leading-relaxed" />
                     </div>
@@ -58,6 +72,11 @@ export default function ProjectList() {
                     </div>
                 )}
             </div>
+
+            {previewUrl && (
+                <ProjectPreviewModal imageUrl={previewUrl} onClose={() => setPreviewUrl(null)} />
+            )}
         </section>
     );
 }
+

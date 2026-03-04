@@ -7,7 +7,9 @@ import {
     deleteExperience,
     profileSchema,
     projectSchema,
-    experienceSchema
+    experienceSchema,
+    uploadImage,
+    deleteImage
 } from "../api/serverHandlers";
 import { login, logout, loginSchema } from "../api/authHandlers";
 import { z } from "zod";
@@ -89,5 +91,17 @@ export const useDeleteExperienceMutation = () => {
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["experience"] });
         },
+    });
+};
+
+export const useUploadImageMutation = () => {
+    return useMutation({
+        mutationFn: (formData: FormData) => uploadImage({ data: formData }),
+    });
+};
+
+export const useDeleteImageMutation = () => {
+    return useMutation({
+        mutationFn: (url: string) => deleteImage({ data: url }),
     });
 };

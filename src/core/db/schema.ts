@@ -15,6 +15,7 @@ export const projects = pgTable('projects', {
     description: text('description').notNull(),
     tech: jsonb('tech').$type<string[]>().notNull(),
     link: text('link').notNull(),
+    imageUrl: text('image_url'),
     order: serial('order'),
     createdAt: timestamp('created_at').defaultNow(),
 });

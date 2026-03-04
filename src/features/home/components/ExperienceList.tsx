@@ -22,7 +22,7 @@ export default function ExperienceList() {
                     <div className="w-10 h-10 rounded-xl bg-teal-500/10 flex items-center justify-center border border-teal-500/20">
                         <Briefcase className="text-teal-400" size={20} />
                     </div>
-                    <h2 className="text-3xl font-black display-title">Journey</h2>
+                    <h2 className="text-3xl font-black display-title">Experience</h2>
                 </div>
                 <div className="h-px flex-1 bg-linear-to-r from-teal-500/20 to-transparent ml-8 hidden md:block"></div>
             </div>
