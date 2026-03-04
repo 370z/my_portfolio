@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useExperienceQuery } from '../../home/hooks/useHomeQueries';
 import { useUpsertExperienceMutation, useDeleteExperienceMutation } from '../hooks/useAdminMutations';
 import { useForm } from '@tanstack/react-form';
+import { FormattedDescription } from '@/shared/utils';
 
 export default function ExperienceManager() {
     const { data: experiences = [], isLoading } = useExperienceQuery();
@@ -168,7 +169,7 @@ export default function ExperienceManager() {
                             <h3 className="font-bold text-xl text-white truncate display-title">{exp.role}</h3>
                             <p className="text-sm text-teal-400 mt-1 font-bold">{exp.company}</p>
                             <p className="text-xs text-slate-500 font-black uppercase tracking-widest mt-2 px-3 py-1 bg-white/5 rounded-full w-fit border border-white/5">{exp.period}</p>
-                            <p className="text-sm text-slate-400 mt-4 line-clamp-2 leading-relaxed font-medium">{exp.description}</p>
+                            <FormattedDescription text={exp.description} className="text-sm text-slate-400 mt-4 line-clamp-2 leading-relaxed" />
                         </div>
                         <div className="flex items-center gap-3 shrink-0">
                             <button onClick={() => handleEditExp(exp)} className="p-4 bg-white/5 hover:bg-teal-500 hover:text-slate-900 rounded-2xl transition-all shadow-sm border border-white/5 active:scale-90">

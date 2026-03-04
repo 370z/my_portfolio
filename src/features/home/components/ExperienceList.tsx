@@ -1,5 +1,6 @@
 import { Briefcase } from "lucide-react";
 import { useExperienceQuery } from "../hooks/useHomeQueries";
+import { FormattedDescription } from "@/shared/utils";
 
 export default function ExperienceList() {
     const { data: experiences = [], isLoading } = useExperienceQuery();
@@ -43,9 +44,7 @@ export default function ExperienceList() {
                                     {exp.period}
                                 </span>
                             </div>
-                            <p className="text-slate-400 text-sm sm:text-md leading-relaxed font-medium">
-                                {exp.description}
-                            </p>
+                            <FormattedDescription text={exp.description} className="text-slate-400 text-sm leading-relaxed" />
                         </div>
                     </div>
                 ))}

@@ -1,6 +1,7 @@
 import { Github, Send } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useProfileQuery } from "../hooks/useHomeQueries";
+import { FormattedDescription } from "@/shared/utils";
 
 function TypewriterEffect({ words }: { words: string[] }) {
     const [index, setIndex] = useState(0);
@@ -84,9 +85,7 @@ export default function Hero() {
                     </h2>
                 </div>
 
-                <p className="text-[clamp(1rem,1.5vw,1.25rem)] text-slate-400 max-w-2xl leading-relaxed mb-12 font-light tracking-wide opacity-90">
-                    {profile.description}
-                </p>
+                <FormattedDescription text={profile.description} className="text-[clamp(1rem,1.5vw,1.25rem)] text-slate-400 max-w-2xl leading-relaxed mb-12 font-light tracking-wide opacity-90" />
 
                 <div className="flex flex-wrap gap-4 animate-slide-up">
                     <a href="mailto:patcharapong.rk@gmail.com" className="group px-8 py-4 bg-teal-500 text-slate-900 font-bold rounded-2xl hover:bg-teal-400 transition-all flex items-center gap-2 shadow-xl shadow-teal-500/20 active:scale-95">
