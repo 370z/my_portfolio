@@ -89,7 +89,7 @@ export default function Hero() {
 
                 <div className="flex flex-wrap gap-4 animate-slide-up">
                     <a href="mailto:patcharapong.rk@gmail.com" className="group px-8 py-4 bg-teal-500 text-slate-900 font-bold rounded-2xl hover:bg-teal-400 transition-all flex items-center gap-2 shadow-xl shadow-teal-500/20 active:scale-95">
-                        <Send size={20} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" /> Say Hello
+                        <Send size={20} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" /> Contact Me
                     </a>
                     <a href="https://github.com/370z" target="_blank" className="group px-8 py-4 bg-white/5 text-white font-bold rounded-2xl hover:bg-white/10 transition-all flex items-center gap-2 border border-white/10 backdrop-blur-md active:scale-95">
                         <Github size={20} className="group-hover:rotate-12 transition-transform" /> View GitHub

@@ -1,7 +1,7 @@
 import { Edit2, Plus, Trash2, Loader2 } from 'lucide-react';
 import { useState } from 'react';
 import { useProjectsQuery } from '../../home/hooks/useHomeQueries';
-import { useUpsertProjectMutation, useDeleteProjectMutation } from '../hooks/useAdminMutations';
+import { useUpsertProjectMutation, useDeleteProjectMutation, useUploadImageMutation, useDeleteImageMutation } from '../hooks/useAdminMutations';
 import { useForm } from '@tanstack/react-form';
 import { FormattedDescription } from '@/shared/utils';
 
@@ -9,6 +9,8 @@ export default function ProjectManager() {
     const { data: projects = [], isLoading } = useProjectsQuery();
     const upsertMutation = useUpsertProjectMutation();
     const deleteMutation = useDeleteProjectMutation();
+    const uploadMutation = useUploadImageMutation();
+    const deleteImageMutation = useDeleteImageMutation();
 
     const [editingProjectId, setEditingProjectId] = useState<number | null>(null);
 
@@ -18,6 +20,7 @@ export default function ProjectManager() {
             description: '',
             tech: '',
             link: '',
+            imageUrl: '',
         },
         onSubmit: async ({ value }) => {
             const techArray = value.tech.split(',').map(t => t.trim()).filter(Boolean);
@@ -41,6 +44,7 @@ export default function ProjectManager() {
         form.setFieldValue('description', project.description);
         form.setFieldValue('tech', project.tech.join(', '));
         form.setFieldValue('link', project.link);
+        form.setFieldValue('imageUrl', project.imageUrl || '');
     };
 
     const handleCancelEditProject = () => {
@@ -138,6 +142,68 @@ export default function ProjectManager() {
                                     placeholder="https://"
                                     className="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 text-sm focus:border-teal-500 focus:outline-none transition-all font-sans"
                                 />
+                            </div>
+                        )}
+                    />
+                    <form.Field
+                        name="imageUrl"
+                        children={(field) => (
+                            <div className="space-y-1.5">
+                                <label className="text-xs font-bold text-teal-400/80 uppercase tracking-widest">Project Image</label>
+                                <div className="space-y-4">
+                                    {field.state.value ? (
+                                        <div className="relative group">
+                                            <img
+                                                src={field.state.value}
+                                                alt="Preview"
+                                                className="w-full aspect-video object-cover rounded-xl border border-white/10"
+                                            />
+                                            <button
+                                                type="button"
+                                                onClick={async () => {
+                                                    if (window.confirm('Delete this image?')) {
+                                                        await deleteImageMutation.mutateAsync(field.state.value);
+                                                        field.handleChange('');
+                                                    }
+                                                }}
+                                                className="absolute top-2 right-2 p-2 bg-red-500 text-white rounded-lg opacity-0 group-hover:opacity-100 transition-opacity"
+                                            >
+                                                <Trash2 size={16} />
+                                            </button>
+                                        </div>
+                                    ) : (
+                                        <div className="relative">
+                                            <input
+                                                type="file"
+                                                accept="image/*"
+                                                onChange={async (e) => {
+                                                    const file = e.target.files?.[0];
+                                                    if (file) {
+                                                        const formData = new FormData();
+                                                        formData.append('file', file);
+                                                        const blob = await uploadMutation.mutateAsync(formData);
+                                                        field.handleChange(blob.url);
+                                                    }
+                                                }}
+                                                className="hidden"
+                                                id="image-upload"
+                                            />
+                                            <label
+                                                htmlFor="image-upload"
+                                                className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-white/10 rounded-xl hover:border-teal-500/50 hover:bg-white/5 transition-all cursor-pointer"
+                                            >
+                                                {uploadMutation.isPending ? (
+                                                    <Loader2 size={24} className="text-teal-400 animate-spin" />
+                                                ) : (
+                                                    <>
+                                                        <Plus size={24} className="text-teal-400/50 mb-2" />
+                                                        <span className="text-xs text-slate-400 font-bold uppercase tracking-wider">Upload Image</span>
+                                                    </>
+                                                )}
+                                            </label>
+                                        </div>
+                                    )}
+                                </div>
                             </div>
                         )}
                     />

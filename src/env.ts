@@ -5,6 +5,7 @@ export const env = createEnv({
     server: {
         DATABASE_URL: z.string().url(),
         AUTH_SECRET: z.string().min(1),
+        IMG_UPLOAD_TOKEN: z.string().min(1),
         NODE_ENV: z.enum(["development", "production", "test"]).default("development"),
     },
 
