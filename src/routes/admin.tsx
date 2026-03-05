@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { useState } from 'react';
-import { useAuthUserQuery } from '#/features/admin/hooks/useAdminQueries';
+import { useAuthUserQuery, prefetchAuthUser } from '#/features/admin/hooks/useAdminQueries';
 import { useLogoutMutation } from '#/features/admin/hooks/useAdminMutations';
 
 import LoginForm from '#/features/admin/components/LoginForm';
@@ -18,6 +18,9 @@ export const Route = createFileRoute('/admin')({
       },
     ],
   }),
+  loader: async ({ context }) => {
+    await prefetchAuthUser(context.queryClient)
+  },
   component: AdminPanel,
 })
 
